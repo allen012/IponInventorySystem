@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piggy Bank – Shared Savings Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<section id="auth" class="card narrow hide">
+  <h1>🐷 Piggy Bank</h1><div class="sub" style="margin-bottom:12px">Save together. For two people.</div>
+  <div class="tabs" id="authTabs"><button data-tab="login" class="on">Log in</button><button data-tab="signup">Sign up</button><button data-tab="forgot">Forgot password</button></div>
+  <form id="fLogin"><div class="full"><label>Email</label><input id="lEmail" type="email" required autocomplete="username"></div>
+    <div class="full"><label>Password</label><input id="lPw" type="password" required autocomplete="current-password"></div>
+    <div class="full"><button>Log in</button></div></form>
+  <form id="fSignup" class="hide"><div class="full"><label>Your name</label><input id="sName" required></div>
+    <div class="full"><label>Email</label><input id="sEmail" type="email" required autocomplete="username"></div>
+    <div class="full"><label>Password (min 6 characters)</label><input id="sPw" type="password" minlength="6" required autocomplete="new-password"></div>
+    <div class="full"><button>Create account</button></div>
+    <div class="full sub">One shared account: sign up once, then both of you log in with the same email and password on your own phones or computers.</div></form>
+  <form id="fForgot" class="hide"><div class="full"><label>Account email</label><input id="fEmail" type="email" required></div>
+    <div class="full"><button>Send reset link</button></div>
+    <div class="full sub">We will email you a link to choose a new password.</div></form>
+  <form id="fReset" class="hide"><div class="full"><h2>Choose a new password</h2></div>
+    <div class="full"><label>New password (min 6 characters)</label><input id="rPw" type="password" minlength="6" required autocomplete="new-password"></div>
+    <div class="full"><button>Save new password</button></div></form>
+
+
+  <div class="msg" id="aMsg" role="status"></div>
+</section>
+
+<div id="app" class="hide">
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">🐷</span><div><h1>Piggy Bank</h1><div class="sub" id="who"></div></div></div>
+  <div class="acts"><button class="ghost" id="bell" aria-label="Notifications">🔔<span id="bc" class="hide">0</span></button><button class="ghost" id="out">Log out</button></div>
+  <div id="notes" class="card hide"></div>
+</header>
+
+<main class="dash">
+  <section class="card tot a-prog" aria-label="Overall progress">
+    <div class="lbl">Our progress toward our goals</div>
+    <div class="big" id="allPct">0%</div>
+    <div class="bar"><i id="allBar" style="width:0"></i></div>
+    <div class="mini"><span id="myNet">₱0.00</span><span id="myDW"></span></div>
+    <div class="sub">Savings are shown as a percentage only. Amounts stay hidden on screen.</div>
+  </section>
+
+  <section class="card pet a-pet" id="pet" aria-label="Your cat"></section>
+
+  <section class="card a-rec">
+    <h2>Save or withdraw</h2>
+    <form id="fTx">
+      <div class="full"><label for="xGoal">Goal</label><select id="xGoal"></select></div>
+      <div><label for="xWho">Who is saving?</label><select id="xWho"></select></div>
+      <div><label for="xAmt">Amount (₱)</label><input id="xAmt" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 10,000"></div>
+      <div><label for="xDate">Date</label><input id="xDate" type="date" required></div>
+      <div><label for="xNote">Note (optional)</label><input id="xNote"></div>
+      <div class="full btns"><button type="button" id="bDep">＋ Deposit</button><button type="button" id="bWd" class="wd">− Withdraw</button></div>
+    </form>
+    <div class="msg" id="xMsg" role="status"></div>
+  </section>
+
+  <section class="card a-cal">
+    <div class="sub" id="calGoal" style="margin-bottom:6px"></div>
+    <div class="row"><button class="ghost" id="prev" aria-label="Previous month">‹</button><h2 id="mTitle" style="margin:0"></h2><button class="ghost" id="next" aria-label="Next month">›</button></div>
+    <div class="cal" id="dows"></div><div class="cal" id="cal"></div>
+    <div class="lg"><span><i style="background:var(--gbg);border-color:var(--grn)"></i>Both saved</span><span><i style="background:var(--ybg);border-color:var(--ybd)"></i>Only one saved</span><span><i style="background:var(--rbg);border-color:var(--red)"></i>Nobody saved</span></div>
+    <div class="sub" style="margin-top:4px">Red shows on past days only. Small green number = your deposit.</div>
+    <div class="sub" id="stats" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card a-day"><h2 id="dTitle"></h2><div class="sub" id="dStatus" style="margin-bottom:6px"></div><div id="list"></div></section>
+
+  <section class="card a-goals">
+    <h2>Savings goals</h2>
+    <div id="goals"></div>
+    <details id="addGoal" class="addg">
+      <summary>＋ Add a goal</summary>
+      <form id="fGoal">
+        <div class="full"><label for="gName">Purpose</label><input id="gName" required placeholder="e.g. Future house"></div>
+        <div><label for="gAmt">Target amount (₱)</label><input id="gAmt" type="text" inputmode="decimal" autocomplete="off" required placeholder="e.g. 100,000"></div>
+        <div><label for="gDate">Target date</label><input id="gDate" type="date" required></div>
+        <div><label for="gP1">Partner 1 name</label><input id="gP1" required placeholder="e.g. Ana"></div>
+        <div><label for="gP2">Partner 2 name</label><input id="gP2" required placeholder="e.g. Ben"></div>
+        <div class="full"><label for="gPh">Photo (optional)</label><input id="gPh" type="file" accept="image/*"></div>
+        <div class="full"><button>＋ Add goal</button></div>
+      </form>
+      <div class="sub" style="margin-top:6px">The target amount is hidden after saving, so progress shows only as a percentage.</div>
+    </details>
+    <div class="msg" id="gMsg" role="status"></div>
+  </section>
+</main>
+</div>
+</div>
+<input id="phIn" type="file" accept="image/*" class="hide">
+<div id="toast" class="hide" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
